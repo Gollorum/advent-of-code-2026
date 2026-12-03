@@ -9,7 +9,7 @@ static ACTUAL: &str = "inputs/day01.txt";
 fn collect_occurrences(actual: bool) -> Result<HashMap<i16, i16>, ErrorMsg> {
     let mut occurrences: HashMap<i16, i16> = HashMap::new();
 
-    let file = utils::read_file(if actual {ACTUAL} else {SAMPLE})?;
+    let file = read_file(if actual {ACTUAL} else {SAMPLE})?;
     let lines = file.trim()
         .split('\n')
         .collect::<Vec<&str>>();
