@@ -162,38 +162,38 @@ pub fn run_part_1(actual: bool) -> Result<String, ErrorMsg> {
 }
 
 pub fn run_part_2(actual: bool) -> Result<String, ErrorMsg> {
-    let edges_input = read_file(if actual {ACTUAL} else {SAMPLE})?
-        .trim()
-        .split('\n')
-        .map(parse_edge)
-        .collect::<Result<Vec<(u16, HashSet<u16>)>, ErrorMsg>>()?;
-    let mut all_edges: HashMap<u16, HashSet<u16>> = HashMap::new();
-    for (from, to) in edges_input {
-        for &t in to.iter() {
-            all_edges.entry(t).or_insert(HashSet::new()).insert(from);
-        }
-        all_edges.entry(from)
-            .and_modify(|e|
-                for t in to.iter() {
-                    e.insert(*t);
-                })
-            .or_insert(to);
-    }
-
-    let n = all_edges.len().isqrt();
-    let mut id_by_raw = Vec::new();
-    let mut raw_coords_by_id = vec![None; *all_edges.keys().max().unwrap() as usize];
-    let mut next_corner = *all_edges.iter()
-        .find(|e| e.1.len() == 2)
-        .unwrap().0;
-    for x in 0..n {
-        let mut col = vec![next_corner];
-        raw_coords_by_id[next_corner as usize] = Some((x, 0));
-        let mut last = next_corner;
-        for y in 0..n {
-            let next = *all_edges[&last].iter().find(|t| raw_coords_by_id[**t as usize] == None).unwrap();
-        }
-    }
+    // let edges_input = read_file(if actual {ACTUAL} else {SAMPLE})?
+    //     .trim()
+    //     .split('\n')
+    //     .map(parse_edge)
+    //     .collect::<Result<Vec<(u16, HashSet<u16>)>, ErrorMsg>>()?;
+    // let mut all_edges: HashMap<u16, HashSet<u16>> = HashMap::new();
+    // for (from, to) in edges_input {
+    //     for &t in to.iter() {
+    //         all_edges.entry(t).or_insert(HashSet::new()).insert(from);
+    //     }
+    //     all_edges.entry(from)
+    //         .and_modify(|e|
+    //             for t in to.iter() {
+    //                 e.insert(*t);
+    //             })
+    //         .or_insert(to);
+    // }
+    // 
+    // let n = all_edges.len().isqrt();
+    // let mut id_by_raw = Vec::new();
+    // let mut raw_coords_by_id = vec![None; *all_edges.keys().max().unwrap() as usize];
+    // let mut next_corner = *all_edges.iter()
+    //     .find(|e| e.1.len() == 2)
+    //     .unwrap().0;
+    // for x in 0..n {
+    //     let mut col = vec![next_corner];
+    //     raw_coords_by_id[next_corner as usize] = Some((x, 0));
+    //     let mut last = next_corner;
+    //     for y in 0..n {
+    //         let next = *all_edges[&last].iter().find(|t| raw_coords_by_id[**t as usize] == None).unwrap();
+    //     }
+    // }
 
     Err(ErrorMsg::new("Nothing"))
 }
