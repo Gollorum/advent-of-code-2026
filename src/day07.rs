@@ -84,7 +84,6 @@ fn find(target: String, actual: bool) -> Result<String, ErrorMsg> {
     }
 
     while let Some(t) = to_resolve.pop() {
-        let foo = instructions.iter().filter(|e| to_resolve.contains(e.0)).map(|e|(e.0.clone(), e.1.clone())).collect::<HashMap<String, HashSet<Calculation>>>();
         for c in instructions[&t].clone() {
             match c {
                 At(x, y) => {
